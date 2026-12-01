@@ -148,6 +148,8 @@ app.use((req, res, next) => {
   res.status(401).json({ error: 'Invalid or missing API key' });
 });
 
+app.use(require("./routes/discovery")(YTDLP, YTDLP_SPAWN_OPTIONS));
+
 /* ------------------------------- job registry ------------------------------ */
 
 /**
