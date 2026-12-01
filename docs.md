@@ -254,3 +254,16 @@ within days.
 ```json
 { "ok": true, "output": ["yt-dlp is up to date (2026.10.26)"] }
 ```
+
+## Discovery routes from Any-dl
+
+These GET routes accept the same authentication as the download API.
+
+| Path | Parameters | Response |
+| --- | --- | --- |
+| `/ipsearch` | `ip` | IP geolocation from ipwho.is in `result`; provider rate limits return 502 |
+| `/news` | None | NDTV headlines in `result`, with title, link and description |
+| `/playstore` | `query` | Google Play app records, or a no-results message |
+| `/ytdl/ytsearch` | `query` | Up to ten YouTube videos in `results` |
+
+Search queries accept up to 250 characters. YouTube search uses the configured yt-dlp binary and accepts one search at a time. A concurrent search returns 429. Provider failures return 502.
